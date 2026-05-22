@@ -1,25 +1,15 @@
-# sample_output/
+# sample_output
 
-These files are **illustrative examples** showing the shape of `costctl`
-output. They are NOT real account data.
+This folder is reserved for real `costctl` output from the AWS workshop account.
 
-When you submit, replace each `*_example.txt` with a real output from running
-`costctl` against your workshop account. Then delete the example files.
+The starter example files were removed so fabricated resource IDs are not submitted as real evidence.
 
-## How to produce real samples
+Generate fresh files before final submission if AWS access is available:
 
 ```bash
-./costctl.py list ec2 > sample_output/list_ec2_$(date +%F).txt
-./costctl.py list ec2 --missing-tag Application > sample_output/list_ec2_missing_app_$(date +%F).txt
-./costctl.py cost --tag Application=<your-app> --days 7 > sample_output/cost_<your-app>_$(date +%F).txt
+python costctl.py list ec2 > sample_output/list_ec2_2026-05-22.txt
+python costctl.py list ec2 --missing-tag Application > sample_output/list_ec2_missing_app_2026-05-22.txt
+python costctl.py cost --tag Application=HealthBot --days 7 > sample_output/cost_HealthBot_2026-05-22.txt
 ```
 
-The trainer will `git clone` your repo, follow the README, and expect to
-reproduce roughly these outputs (allowing for natural drift in timestamps and
-resource lists between snapshots).
-
-## Anti-pattern
-
-Don't paste fabricated output. If `costctl list ec2` against your account
-returns 0 rows, commit that — it's a valid output. Don't invent fake instance
-IDs to make the sample look "interesting".
+Rotate or revoke any credentials that were exposed before running commands against AWS.
